@@ -29,7 +29,9 @@ class DetailScreen extends StatelessWidget {
             icon: const Icon(Icons.share),
             onPressed: () {
               if (article.url.isNotEmpty) {
-                Share.share('Check out this article: ${article.url}');
+                SharePlus.instance.share(
+                  ShareParams(text: 'Check out this article: ${article.url}'),
+                );
               }
             },
           ),
